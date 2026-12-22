@@ -96,3 +96,5 @@ if(tg){tg.ready();tg.expand();}
 <script>document.querySelectorAll("nav a").forEach(function(a){if(a.textContent.indexOf("Journal")>=0)a.href="journal.html"})</script>
 
 <script>document.querySelectorAll("nav a").forEach(function(a){if(a.textContent.indexOf("Journal")>=0)a.href="journal.html?v=3"})</script>
+
+<script>document.querySelectorAll("nav a").forEach(function(a){if(/Academy|Tools/.test(a.textContent))a.remove()})</script>

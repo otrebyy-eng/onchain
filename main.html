@@ -86,3 +86,5 @@ const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();}
 </script></body></html>
 <style>*{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}</style>
+
+<style>section{touch-action:none}</style><script>(function(){var s=document.querySelector("section"),x=document.querySelector("[aria-label='Закрыть']"),y=null,d=0;if(!s||!x)return;var tg=window.Telegram&&window.Telegram.WebApp;if(tg&&tg.disableVerticalSwipes)tg.disableVerticalSwipes();s.addEventListener("pointerdown",function(e){y=e.clientY;d=0});s.addEventListener("pointermove",function(e){if(y===null)return;d=Math.max(0,e.clientY-y);if(d<6)return;s.setPointerCapture(e.pointerId);s.style.transition="none";s.style.transform="translateY("+d+"px)"});function end(){if(y===null)return;y=null;if(d<6)return;s.style.transition="transform .3s ease";if(d>80)x.click();else s.style.transform="translateY(0%)"}s.addEventListener("pointerup",end);s.addEventListener("pointercancel",end)})()</script>

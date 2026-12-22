@@ -59,3 +59,5 @@ const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();}
 </script></body></html>
 <style>*{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}</style>
+
+<script>(function(){var u="https://otrebyy-eng.github.io/onchain/pay.html",r=c.renderVals.bind(c);c.renderVals=function(){var v=r();v.cta="Оформить подписку";return v};c.props.siteLink=true;c.setState({});document.addEventListener("click",function(e){var b=e.target.closest("a,button");if(!b)return;var t=b.textContent,p=/Gold/.test(t)?"gold":/Diamond/.test(t)?"diamond":/Оформить подписку/.test(t)?"silver":/на сайте/.test(t)?"":null;if(p===null)return;e.preventDefault();e.stopPropagation();var l=p?u+"?plan="+p:u,g=window.Telegram&&Telegram.WebApp;g&&g.openLink?g.openLink(l):location.href=l},true)})()</script>

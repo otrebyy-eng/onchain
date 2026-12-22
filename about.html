@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ONCHAIN</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>body{margin:0}a:focus-visible{outline:3px solid #5b8fd6;outline-offset:2px}
+.k,.b,.o{transition:transform .18s,box-shadow .18s,filter .18s;box-sizing:border-box;border-radius:16px}
+.k{background:linear-gradient(#fff,#eef4fc);border:1px solid #d3e0f1;box-shadow:0 3px 0 #c5d5ea,0 8px 16px #1428491a}
+a.k:hover{transform:translateY(-2px);box-shadow:0 3px 0 #9dbbe4,0 0 22px #6fa8ff80;border-color:#7fabe6}
+.b{background:linear-gradient(135deg,#34588a,#0f2142);color:#fff;box-shadow:0 4px 0 #081329,0 10px 22px #14284955}
+.o{background:#fff;border:1px solid #9fb8dc;color:#14284a;box-shadow:0 3px 0 #b9cbe6}
+.b:hover,.o:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 4px 0 #0e2450,0 0 28px #6fa8ffb0}
+a.k:active,.b:active,.o:active{transform:translateY(3px);box-shadow:0 0 0 #000}
+.sp{animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 0 18px #fff) drop-shadow(0 10px 18px #2f4d7555)}
+.sp .l1,.sp .l2{transform-origin:50px 52px;animation:lg 2.4s ease-in-out infinite}.sp .l2{animation-direction:reverse}
+.r{position:absolute;inset:0;border:2px solid #fff;border-radius:50%;animation:rg 3.6s ease-out infinite}
+.c{position:absolute;border-radius:50%;background:#fff;filter:blur(16px);animation:dr 9s ease-in-out infinite alternate}
+@keyframes fl{50%{transform:translateY(-9px)}}@keyframes lg{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes rg{from{transform:scale(1);opacity:.9}to{transform:scale(1.4);opacity:0}}@keyframes dr{to{transform:translateX(36px)}}
+@media(prefers-reduced-motion:reduce){.sp,.sp g,.r,.c{animation:none!important}.r{display:none}}.lg{animation:lg 2.6s ease-in-out infinite}@keyframes lg{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-7deg)}82%{transform:rotate(5deg)}}.sw{animation:sw 4s ease-in-out 1.4s infinite}@keyframes sw{25%{transform:rotate(4deg)}75%{transform:rotate(-4deg)}}.dr{animation:dr 1.4s cubic-bezier(.3,1.4,.5,1) both}@keyframes dr{from{transform:translateY(-95px)}}.th{animation:th 1.4s cubic-bezier(.3,1.4,.5,1) both}@keyframes th{from{transform:scaleY(.05)}}.bl{animation:bl 4s infinite}@keyframes bl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}@media(prefers-reduced-motion:reduce){.lg,.sw,.dr,.th,.bl{animation:none}}
+html,body{margin:0;background:#f5f8fd}#app svg{flex:none}#app nav{flex:none}</style></head><body><div id="app"></div>
+<template id="t">
+<div style="width:100%;max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:#f5f8fd;color:#14284a;font-family:Inter,sans-serif;font-size:15px;line-height:1.45"><main style="position:relative;overflow:hidden;flex:1;padding:8px 20px;display:flex;flex-direction:column;gap:11px"><a href="main.html" style="color:#51647f;text-decoration:none;padding:10px 0">‹ Назад</a><button onClick="{{ tap }}" aria-label="Паук: нажмите, чтобы он упал" style="border:0;padding:0;background:none;cursor:pointer;position:relative;z-index:5"><svg width="100%" height="200" viewBox="0 0 350 200" role="img" aria-label="Паук свисает на паутинке" style="overflow:visible"><g class="sw" style="transform-origin:175px 98px"><g style="transform:scaleY({{ th }});transform-origin:175px 98px;transition:transform .6s ease"><path class="th" style="transform-origin:175px 98px" d="M175 98V140" stroke="#7f9bc2" stroke-width="1.8"/></g><g style="transform:translateY({{ up }}px);transition:{{ tr }}"><g class="dr" fill="none" stroke-linecap="round"><g transform="translate(175 150) scale(.78) translate(-175 -142)"><g class="lg" style="transform-origin:175px 140px;animation-delay:-0.0s"><path d="M165 130Q138 104 126 138" stroke="#42618f" stroke-width="5.5"/><path d="M165 130Q138 104 126 138" stroke="#f4f8fe" stroke-width="2.6"/></g><g class="lg" style="transform-origin:175px 140px;animation-delay:-0.5s"><path d="M162 141Q122 126 112 164" stroke="#42618f" stroke-width="5.5"/><path d="M162 141Q122 126 112 164" stroke="#f4f8fe" stroke-width="2.6"/></g><g class="lg" style="transform-origin:175px 140px;animation-delay:-1.0s"><path d="M165 152Q136 154 134 190" stroke="#42618f" stroke-width="5.5"/><path d="M165 152Q136 154 134 190" stroke="#f4f8fe" stroke-width="2.6"/></g><g transform="translate(350 0) scale(-1 1)"><g class="lg" style="transform-origin:175px 140px;animation-delay:-1.5s"><path d="M165 130Q138 104 126 138" stroke="#42618f" stroke-width="5.5"/><path d="M165 130Q138 104 126 138" stroke="#f4f8fe" stroke-width="2.6"/></g><g class="lg" style="transform-origin:175px 140px;animation-delay:-2.0s"><path d="M162 141Q122 126 112 164" stroke="#42618f" stroke-width="5.5"/><path d="M162 141Q122 126 112 164" stroke="#f4f8fe" stroke-width="2.6"/></g><g class="lg" style="transform-origin:175px 140px;animation-delay:-2.5s"><path d="M165 152Q136 154 134 190" stroke="#42618f" stroke-width="5.5"/><path d="M165 152Q136 154 134 190" stroke="#f4f8fe" stroke-width="2.6"/></g></g><circle cx="175" cy="142" r="22" fill="#fff" stroke="#42618f" stroke-width="2"/><g class="bl" style="transform-origin:167px 140px"><circle cx="167" cy="140" r="8" fill="#fff" stroke="#42618f" stroke-width="1.5"/><circle cx="167" cy="141" r="5" fill="#14284a"/><circle cx="168.5" cy="139" r="1.8" fill="#fff"/></g><g class="bl" style="transform-origin:183px 140px"><circle cx="183" cy="140" r="8" fill="#fff" stroke="#42618f" stroke-width="1.5"/><circle cx="183" cy="141" r="5" fill="#14284a"/><circle cx="184.5" cy="139" r="1.8" fill="#fff"/></g></g></g></g></g><g transform="translate(175 50) scale(1.6) translate(-175 -34)"><circle cx="175" cy="34" r="30" fill="#cfdff3" stroke="#9fbce4" stroke-width="3"/><g stroke="#fff" stroke-width="1.5" fill="none"><path d="M175 34L175 8"/><path d="M175 34L194 15"/><path d="M175 34L201 34"/><path d="M175 34L194 53"/><path d="M175 34L175 60"/><path d="M175 34L156 53"/><path d="M175 34L149 34"/><path d="M175 34L156 15"/><circle cx="175" cy="34" r="14"/></g></g></svg></button><h1 style="font-family:Cormorant Garamond,Georgia,serif;margin:0;color:#14284a;font-size:34px">О подписке</h1><section class="k" style="padding:10px 16px"><h2 style="font-family:Cormorant Garamond,Georgia,serif;margin:0;color:#14284a;font-size:28px">Silver</h2><p style="margin:4px 0 0;color:#51647f">Обучение с нуля, фильтры, мануалы и Trading Journal.</p></section><section class="k" style="padding:10px 16px"><h2 style="font-family:Cormorant Garamond,Georgia,serif;margin:0;color:#14284a;font-size:28px">Gold</h2><p style="margin:4px 0 0;color:#51647f">Всё из Silver, база кошельков, аккаунты X, Call Bot и закрытые чаты.</p></section><section class="k" style="padding:10px 16px"><h2 style="font-family:Cormorant Garamond,Georgia,serif;margin:0;color:#14284a;font-size:28px">Diamond</h2><p style="margin:4px 0 0;color:#51647f">Всё из Gold, уроки и созвоны с ментором, личный план.</p></section><sc-if value="{{ siteLink }}"><a href="#" class="b" style="display:flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;font-weight:600">Подробнее на сайте</a></sc-if><div aria-hidden="true" style="position:absolute;right:-6px;bottom:-22px;pointer-events:none;opacity:{{ co }};transform:translate({{ cx }}px,{{ cx }}px) rotate(-35deg);transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .3s"><svg width="104" height="88" viewBox="0 0 120 100"><g fill="none" stroke-linecap="round"><path d="M40 48Q14 26 6 62" stroke="#42618f" stroke-width="5.5"/><path d="M40 48Q14 26 6 62" stroke="#f4f8fe" stroke-width="2.6"/><path d="M38 58Q10 56 10 90" stroke="#42618f" stroke-width="5.5"/><path d="M38 58Q10 56 10 90" stroke="#f4f8fe" stroke-width="2.6"/><path d="M80 48Q106 26 114 62" stroke="#42618f" stroke-width="5.5"/><path d="M80 48Q106 26 114 62" stroke="#f4f8fe" stroke-width="2.6"/><path d="M82 58Q110 56 110 90" stroke="#42618f" stroke-width="5.5"/><path d="M82 58Q110 56 110 90" stroke="#f4f8fe" stroke-width="2.6"/><circle cx="60" cy="54" r="27" fill="#fff" stroke="#42618f" stroke-width="2"/><g style="transform:scaleY({{ eL }});transform-origin:50px 50px;transition:transform .4s ease"><circle cx="50" cy="50" r="9" fill="#fff" stroke="#42618f" stroke-width="1.5"/><circle cx="50" cy="51" r="5.5" fill="#14284a"/><circle cx="51.8" cy="48.5" r="2" fill="#fff"/></g><g style="transform:scaleY({{ eR }});transform-origin:70px 50px;transition:transform .4s ease"><circle cx="70" cy="50" r="9" fill="#fff" stroke="#42618f" stroke-width="1.5"/><circle cx="70" cy="51" r="5.5" fill="#14284a"/><circle cx="71.8" cy="48.5" r="2" fill="#fff"/></g></g></svg></div></main><nav style="display:flex;justify-content:space-around;border-top:1px solid #dde5f0;background:#fff;font-size:12px"><a href="main.html" style="padding:18px 6px;text-decoration:none;color:#14284a">Главная</a><a href="main.html" style="padding:18px 6px;text-decoration:none;color:#51647f">Academy</a><a href="main.html" style="padding:18px 6px;text-decoration:none;color:#51647f">Journal</a><a href="main.html" style="padding:18px 6px;text-decoration:none;color:#51647f">Tools</a><a href="main.html" style="padding:18px 6px;text-decoration:none;color:#51647f">Профиль</a></nav></div></template>
+<script>
+try{}catch(_){}
+class DCLogic{constructor(){this.props={}}}
+class Component extends DCLogic { state = { t: 0 }; componentWillUnmount() { (this.tm || []).forEach(clearTimeout); } renderVals() { return { up: [0,760,760,760,760,760,760,-70][this.state.t], th: this.state.t === 7 ? 0.05 : 1, tr: this.state.t === 7 ? "none" : "transform .8s cubic-bezier(.45,0,.4,1)",
+cx: this.state.t >= 2 && this.state.t <= 5 ? 0 : 110, co: this.state.t >= 2 && this.state.t <= 6 ? 1 : 0,
+eL: [1,1,1,1,0.08,0.35,0.35,1][this.state.t], eR: [1,1,1,0.08,1,0.35,0.35,1][this.state.t], tap: () => { if (this.state.t) return; this.setState({ t: 1 }); this.tm = [1000, 1900, 2900, 3900, 5000, 5700, 6100].map((ms, i) => setTimeout(() => this.setState({ t: (i + 2) % 8 }), ms)); }, siteLink: this.props.siteLink }; } }
+
+const host=document.getElementById('app'), tpl=document.getElementById('t');
+const c=new Component(); c.props={siteLink:false,showPrice:true}; c.state=c.state||{};
+const frag=tpl.content, events=[], binds=[];
+const walker=frag.querySelectorAll('*');
+walker.forEach(el=>{
+  [...el.attributes].forEach(a=>{
+    if(!a.value.includes('{{')) return;
+    const n=a.name, v=a.value; el.removeAttribute(n);
+    if(n.startsWith('on')) events.push([el,n.slice(2),v.replace(/[{} ]/g,'')]);
+    else binds.push([el,n,v]);
+  });
+  [...el.childNodes].forEach(t=>{ if(t.nodeType===3 && t.nodeValue.includes('{{')) binds.push([t,null,t.nodeValue]); });
+});
+let vals={};
+const fill=s=>s.replace(/\{\{\s*(\w+)\s*\}\}/g,(m,k)=>vals[k]??'');
+function render(){
+  vals=c.renderVals();
+  binds.forEach(([el,n,v])=>{
+    const r=fill(v);
+    if(n===null){ if(el.nodeValue!==r) el.nodeValue=r; }
+    else if(el.tagName==='SC-IF') el.style.display=r==='true'?'contents':'none';
+    else if(el.getAttribute(n)!==r) el.setAttribute(n,r);
+  });
+}
+c.setState=p=>{Object.assign(c.state,p);render();};
+render();
+host.append(frag);
+events.forEach(([el,type,key])=>el.addEventListener(type,e=>c.renderVals()[key](e)));
+if(c.componentDidMount) c.componentDidMount();
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand();}
+</script></body></html>

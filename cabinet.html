@@ -23,7 +23,7 @@ main{overflow:auto;min-width:0}
 #view{height:100%;display:flex;justify-content:center;padding:24px}
 iframe{width:100%;max-width:500px;height:100%;border:1px solid var(--line);border-radius:26px;background:#070b14;box-shadow:0 30px 80px #0008}
 @media (max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:8px 10px;overflow-x:auto}aside .logo{display:none}nav{flex-direction:row}.out{margin:0 0 0 auto}nav a{padding:9px 10px;font-size:13px}.out{font-size:13px}#view{padding:0}iframe{max-width:none;border:0;border-radius:0}.go{grid-template-columns:1fr}#home{padding:28px 20px}}
-</style></head><body>
+#login>*:not(#web),#app{position:relative;z-index:1}#ocfx~#login{min-height:100dvh}</style></head><body>
 <section id="login" hidden><svg id="web" viewBox="0 0 400 400"></svg><a class="logo" href="site.html">ONCHAIN</a><h1>Вход в кабинет</h1><p>Открой бота и нажми кнопку, которую он пришлёт. Пароль не нужен: вход идёт через твой Telegram.</p><a class="btn" href="https://t.me/onchain_miniapp_bot?start=web" target="_blank" rel="noopener">Войти через Telegram</a><p id="err"></p></section>
 <div id="app" hidden><aside><a class="logo" href="site.html">ONCHAIN</a><nav><a href="#home">Кабинет</a><a href="#journal">Журнал</a><a href="#base">База знаний</a><a href="#gold">Кошельки</a><a href="#pay">Тарифы</a></nav><button class="out">Выйти</button></aside>
 <main><div id="home"><h1 id="hi"></h1><p class="lead">Твой доступ и всё, что в нём есть.</p><div class="plan"><div><h2 id="pn">…</h2><span id="pt"></span></div><div><a class="btn" id="pb" href="#pay">Тарифы</a></div></div>
@@ -46,4 +46,4 @@ function route(){var h=location.hash.slice(1)||"home",pl=/^pay-(\w+)$/.exec(h),k
 [].forEach.call(document.querySelectorAll("nav a"),function(a){a.className=a.hash==="#"+key?"on":""});$("home").hidden=key!=="home";$("view").hidden=key==="home";
 var url=key==="home"?"":PAGES[key]+(pl?"?plan="+pl[1]:"");if(url&&url!==cur){$("fr").src=url;cur=url}if(key==="home")sub()}
 addEventListener("hashchange",route);route()})();
-</script></body></html>
+</script><script src="fx.js?v=1"></script></body></html>

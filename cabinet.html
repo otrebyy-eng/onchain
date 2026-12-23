@@ -46,4 +46,4 @@ function route(){var h=location.hash.slice(1)||"home",pl=/^pay-(\w+)$/.exec(h),k
 [].forEach.call(document.querySelectorAll("nav a"),function(a){a.className=a.hash==="#"+key?"on":""});$("home").hidden=key!=="home";$("view").hidden=key==="home";
 var url=key==="home"?"":PAGES[key]+(pl?"?plan="+pl[1]:"");if(url&&url!==cur){$("fr").src=url;cur=url}if(key==="home")sub()}
 addEventListener("hashchange",route);route()})();
-</script><script src="fx.js?v=1"></script></body></html>
+</script><script src="fx.js?v=2"></script></body></html>

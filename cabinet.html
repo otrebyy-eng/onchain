@@ -1,0 +1,49 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ONCHAIN — кабинет</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>*{margin:0;padding:0;box-sizing:border-box}:root{--ink:#060d1d;--line:#20345c;--frost:#eef4ff;--mute:#8fa3cb}
+body{background:var(--ink) radial-gradient(900px 600px at 70% -10%,#1a3166,transparent) fixed;color:var(--frost);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh}
+h1,h2,.logo{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700}.logo{letter-spacing:7px;font-size:20px;text-decoration:none;color:inherit}
+[hidden]{display:none!important}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--frost);color:var(--ink);font:600 15px Inter,sans-serif;padding:15px 30px;text-decoration:none;cursor:pointer}
+#login{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:24px;position:relative;overflow:hidden}
+#login h1{font-size:clamp(40px,7vw,76px);line-height:1.05}#login p{color:var(--mute);max-width:420px}
+#web{position:absolute;right:-40px;top:-40px;width:min(60vw,620px);fill:none;stroke:#8fb0e8;stroke-width:.5;opacity:.3;pointer-events:none}
+#app{display:grid;grid-template-columns:250px 1fr;height:100vh;height:100dvh}
+aside{border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:4px}
+aside .logo{padding:0 12px 28px}
+nav{display:flex;flex-direction:column;gap:2px}nav a,.out{color:var(--mute);text-decoration:none;padding:11px 14px;border-radius:12px;font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--frost)}nav a.on{background:#14264c;color:var(--frost)}
+.out{margin-top:auto;background:none;border:0;text-align:left;font:500 14px Inter,sans-serif;cursor:pointer}
+main{overflow:auto;min-width:0}
+#home{padding:48px clamp(20px,5vw,70px);max-width:900px}#home h1{font-size:clamp(34px,4.5vw,54px);line-height:1.1}#home .lead{color:var(--mute);margin:6px 0 36px}
+.plan{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.plan h2{font-size:clamp(36px,5vw,56px);line-height:1}.plan span{color:var(--mute)}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin-top:20px}
+.go a{color:inherit;text-decoration:none;padding:24px 0;border-bottom:1px solid var(--line)}.go a:hover h2{color:#a9c4ff}.go h2{font-size:28px}.go p{color:var(--mute);font-size:14px}
+#view{height:100%;display:flex;justify-content:center;padding:24px}
+iframe{width:100%;max-width:500px;height:100%;border:1px solid var(--line);border-radius:26px;background:#070b14;box-shadow:0 30px 80px #0008}
+@media (max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:8px 10px;overflow-x:auto}aside .logo{display:none}nav{flex-direction:row}.out{margin:0 0 0 auto}nav a{padding:9px 10px;font-size:13px}.out{font-size:13px}#view{padding:0}iframe{max-width:none;border:0;border-radius:0}.go{grid-template-columns:1fr}#home{padding:28px 20px}}
+</style></head><body>
+<section id="login" hidden><svg id="web" viewBox="0 0 400 400"></svg><a class="logo" href="site.html">ONCHAIN</a><h1>Вход в кабинет</h1><p>Открой бота и нажми кнопку, которую он пришлёт. Пароль не нужен: вход идёт через твой Telegram.</p><a class="btn" href="https://t.me/onchain_miniapp_bot?start=web" target="_blank" rel="noopener">Войти через Telegram</a><p id="err"></p></section>
+<div id="app" hidden><aside><a class="logo" href="site.html">ONCHAIN</a><nav><a href="#home">Кабинет</a><a href="#journal">Журнал</a><a href="#base">База знаний</a><a href="#gold">Кошельки</a><a href="#pay">Тарифы</a></nav><button class="out">Выйти</button></aside>
+<main><div id="home"><h1 id="hi"></h1><p class="lead">Твой доступ и всё, что в нём есть.</p><div class="plan"><div><h2 id="pn">…</h2><span id="pt"></span></div><div><a class="btn" id="pb" href="#pay">Тарифы</a></div></div>
+<div class="go"><a href="#journal"><h2>Журнал сделок</h2><p>Календарь, статистика, девы, PnL-карточка</p></a><a href="#base"><h2>База знаний</h2><p>Гайды для новичка и инструменты</p></a><a href="#gold"><h2>Кошельки и X-аккаунты</h2><p>Открыто с тарифа Gold</p></a><a href="#pay"><h2>Оплата</h2><p>USDT TRC20 или SOL</p></a></div></div>
+<div id="view" hidden><iframe id="fr" title="Раздел" allow="clipboard-write"></iframe></div></main></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},S="";
+var m=/[#&]s=([^&]+)/.exec(location.hash);if(m){try{localStorage.setItem("oc_web",decodeURIComponent(m[1]))}catch(_){}history.replaceState(null,"",location.pathname+"#home")}
+try{S=localStorage.getItem("oc_web")||""}catch(_){}
+var p=new URLSearchParams(S),u=null;try{u=JSON.parse(p.get("user"))}catch(_){}
+if(u&&Date.now()/1000-+p.get("auth_date")>2592000)u=null;
+function out(){try{["oc_web","oc_pay","oc_sub_"+(u&&u.id),"oc_jlock_"+(u&&u.id)].forEach(function(k){localStorage.removeItem(k)});Object.keys(localStorage).forEach(function(k){if(u&&(k.indexOf(u.id+"_")===0||k.indexOf("oc_q_"+u.id)===0||k==="wallet_"+u.id))localStorage.removeItem(k)})}catch(_){}location.hash="";location.reload()}
+var w="",n=9,r=400;for(var i=0;i<=n;i++){var a=Math.PI/2+i*Math.PI/2/n;w+="M400 0L"+(400+r*Math.cos(a))+" "+r*Math.sin(a)}for(var k=1;k<=9;k++){var q=k*42;w+="M400 "+q;for(i=1;i<=n;i++){a=Math.PI/2+i*Math.PI/2/n;var b=a-Math.PI/4/n;w+="Q"+(400+q*.93*Math.cos(b))+" "+q*.93*Math.sin(b)+" "+(400+q*Math.cos(a))+" "+q*Math.sin(a)}}$("web").innerHTML='<path d="'+w+'"/>';
+window.addEventListener("hashchange",function(){if(/[#&]s=/.test(location.hash))location.reload()});
+if(!u){$("login").hidden=false;return}
+$("app").hidden=false;$("hi").textContent=u.first_name||u.username||"Кабинет";document.querySelector(".out").onclick=out;
+function sub(){fetch("https://onchain-bot.otrebyy.workers.dev/sub",{method:"POST",body:JSON.stringify({i:S})}).then(function(x){if(x.status===403){out();return null}return x.json()}).then(function(j){if(!j)return;var s=j.sub;if(s&&s.until<Date.now())s=null;$("pn").textContent=s?s.name:j.journal?"Журнал":"Нет подписки";$("pt").textContent=s?(s.own?"Всё открыто навсегда":"Активна до "+new Date(s.until).toLocaleDateString("ru-RU")):j.journal?"Открыт только журнал сделок":"Выбери тариф, и доступ откроется здесь";$("pb").textContent=s?"Продлить":"Выбрать тариф"}).catch(function(){$("pn").textContent="Нет связи";$("pt").textContent="Обнови страницу"})}
+var PAGES={journal:"journal.html?v=5",base:"base.html",gold:"gold.html",pay:"pay.html"},cur="";
+function route(){var h=location.hash.slice(1)||"home",pl=/^pay-(\w+)$/.exec(h),key=pl?"pay":h;if(!PAGES[key])key="home";
+[].forEach.call(document.querySelectorAll("nav a"),function(a){a.className=a.hash==="#"+key?"on":""});$("home").hidden=key!=="home";$("view").hidden=key==="home";
+var url=key==="home"?"":PAGES[key]+(pl?"?plan="+pl[1]:"");if(url&&url!==cur){$("fr").src=url;cur=url}if(key==="home")sub()}
+addEventListener("hashchange",route);route()})();
+</script></body></html>

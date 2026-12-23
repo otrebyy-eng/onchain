@@ -2,3 +2,4 @@
 <script>(function(){var q=function(i){return document.getElementById(i)},d=document.createElement("details"),m=document.createElement("summary"),n=q("name"),p=q("pnl"),s=document.querySelector(".seg"),h=s.previousElementSibling.previousElementSibling,add=q("add"),old=add.onclick;h.textContent="СКОЛЬКО SOL ЗА ДЕНЬ";h.after(s,p);m.textContent="+ монета, дев, адрес (не обязательно)";m.style.cssText="color:#8fa8d0;padding:12px 0 2px;cursor:pointer";d.append(m,n,q("dev"),q("ca"));p.after(d);add.textContent="Сохранить";add.onclick=function(){var e=!n.value.trim();if(e)n.value="Итог";old();if(e&&q("msg").textContent!=="Сохранено")n.value=""};q("cal").addEventListener("click",function(){d.open=false})})()</script>
 <script src="wallet.js?v=2"></script>
 <script src="report.js?v=1"></script>
+<script src="card.js?v=1"></script>

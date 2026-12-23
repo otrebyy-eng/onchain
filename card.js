@@ -4,21 +4,18 @@ try{EN=localStorage.getItem("oc_lang")==="en"}catch(_){}
 var T=EN?{share:"Share result",month:"Month",day:"Day",hide:"Hide amount",bg:"My background",nobg:"Remove background",pic:"Send as picture",vid:"Send as video",close:"Close",pm:"Profit for the month",pd:"Profit for the day",wm:"Win rate for the month",wd:"Win rate for the day",ver:"✓ from wallet data",wr:"Win rate",coins:"Coins",trades:"Trades",best:"Best",buys:"Buys",sells:"Sells",tm:"Month total",load:"Loading your trades…",wait:"Sending…",rec:"Recording the video…",ok:"Done ✓ Check the chat with the bot",tg:"Sending works only inside Telegram",start:"Press Start in the bot first, then try again",limit:"Too many sends, try later",err:"Could not send, try again",empty:"No trades in this month yet",werr:"Wallet did not load, only manual entries are shown",big:"This photo could not be saved, try another one"}
 :{share:"Поделиться результатом",month:"Месяц",day:"День",hide:"Скрыть сумму",bg:"Свой фон",nobg:"Убрать фон",pic:"Отправить картинкой",vid:"Отправить видео",close:"Закрыть",pm:"Прибыль за месяц",pd:"Прибыль за день",wm:"Винрейт за месяц",wd:"Винрейт за день",ver:"✓ по данным кошелька",wr:"Винрейт",coins:"Монет",trades:"Сделок",best:"Лучшая",buys:"Покупок",sells:"Продаж",tm:"За месяц",load:"Загружаю твои сделки…",wait:"Отправляю…",rec:"Записываю видео…",ok:"Готово ✓ Смотри в чате с ботом",tg:"Отправка работает только внутри Telegram",start:"Сначала нажми Start в боте и попробуй ещё раз",limit:"Слишком много отправок, попробуй позже",err:"Не получилось отправить, попробуй ещё раз",empty:"В этом месяце пока нет сделок",werr:"Кошелёк не загрузился, показаны только ручные записи",big:"Это фото не сохранилось, выбери другое"};
 var MN=EN?["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"]:M;
-var RN=EN?["ROOKIE","WIDOW","GOLDEN","DIAMOND"]:["МАЛЫШ","ВДОВА","ЗОЛОТОЙ","АЛМАЗНЫЙ"],RC=["#a9b0ba","#d4495c","#c9a45c","#a8d8e6"];
+var RN=EN?["BABY","WIDOW","GOLDEN","DIAMOND"]:["МАЛЫШ","ВДОВА","ЗОЛОТОЙ","АЛМАЗНЫЙ"],RC=["#a9b0ba","#d4495c","#c9a45c","#a8d8e6"];
 var u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user,who=u?(u.username?"@"+u.username:(u.first_name||"").slice(0,20)):"@username";
 var st={mode:"m",day:0,hide:false,bg:null,info:null},cache={},ov,cv,cx,raf=0,busy=false,BG=uid+"_cardbg";
-var open=document.createElement("button");open.textContent=T.share;open.style.cssText="width:100%;margin-top:10px;padding:14px;background:#fff;color:#0e1524";
-document.querySelector(".rank").after(open);
 function el(tag,css,text){var e=document.createElement(tag);if(css)e.style.cssText=css;if(text)e.textContent=text;return e}
 function saved(k){try{return localStorage.getItem(k)||""}catch(_){return ""}}
 function walletAddr(){return new Promise(function(done){var s=saved("wallet_"+uid);if(!cloud)return done(s);cloud.getItem("wallet",function(e,v){done(e?s:v||"")})})}
 function post(path,body){body.i=tg.initData;return fetch(API+path,{method:"POST",body:JSON.stringify(body)}).then(function(r){return r.json()})}
 function load(){var y=Y,m=Mo,key=y+"-"+String(m+1).padStart(2,"0"),manual=Object.assign({},data);
-if(cache[key])return Promise.resolve(Object.assign({},cache[key],{manual:manual}));
-return walletAddr().then(function(w){var base={y:y,m:m,manual:manual,days:{},coins:null,fail:false};
+return walletAddr().then(function(w){var ck=w+key;if(cache[ck])return Object.assign({},cache[ck],{manual:manual});var base={y:y,m:m,manual:manual,days:{},coins:null,fail:false};
 if(!w||!tg||!tg.initData)return base;
 return post("/pnl",{w:w,m:key}).then(function(j){if(!j.d){base.fail=true;return base}base.days=j.d;
-return post("/month",{w:w,m:key}).then(function(k){if(k.coins)base.coins=k.coins;cache[key]=base;return base}).catch(function(){return base})}).catch(function(){base.fail=true;return base})})}
+return post("/month",{w:w,m:key}).then(function(k){if(k.coins){base.coins=k.coins;cache[ck]=base}return base}).catch(function(){return base})}).catch(function(){base.fail=true;return base})})}
 function r3(v){return Math.round(v*1000)/1000}
 function calc(){var f=st.info,len=new Date(f.y,f.m+1,0).getDate(),vals=[],trades=[],usedW=0,usedM=0,d;
 for(d=1;d<=len;d++){var w=f.days[d],t=(f.manual[d]&&f.manual[d].t)||[];
@@ -33,8 +30,8 @@ var verified;
 if(st.mode==="d"){var wd=f.days[st.day];verified=!!wd;
 stats=wd?[[T.buys,String(wd[1])],[T.sells,String(wd[2])],[T.tm,sol(s)]]:man(trades.filter(function(x){return x.d===st.day}))}
 else{verified=usedW>0&&!usedM;
-if(f.coins&&f.coins.length){var sold=f.coins.filter(function(c){return c.sl}),win=sold.filter(function(c){return c.p>0}).length,mx=sold.reduce(function(a,c){return Math.max(a,c.x||0)},0);
-wr=sold.length?Math.round(win/sold.length*100)+"%":null;stats=[[T.wr,wr||"—"],[T.coins,String(f.coins.length)],[T.best,mx>0?"×"+(1+mx/100).toFixed(1):"—"]]}
+if(f.coins&&f.coins.length){var have={},all=f.coins.slice();f.coins.forEach(function(c){have[c.m]=1});for(d=1;d<=len;d++)((f.manual[d]&&f.manual[d].t)||[]).forEach(function(x){if(x[3]&&have[x[3]])return;if(x[0]==="Итог"&&!x[2]&&!x[3])return;all.push({p:+x[1]||0,x:null,sl:1})});var sold=all.filter(function(c){return c.sl}),win=sold.filter(function(c){return c.p>0}).length,mx=sold.reduce(function(a,c){return Math.max(a,c.x||0)},0);
+wr=sold.length?Math.round(win/sold.length*100)+"%":null;stats=[[T.wr,wr||"—"],[T.coins,String(all.length)],[T.best,mx>0?"×"+(1+mx/100).toFixed(1):"—"]]}
 else if(usedW){var b=0,sl=0;for(d in f.days){b+=f.days[d][1];sl+=f.days[d][2]}var best=vals.reduce(function(a,v){return Math.max(a,v||0)},0);stats=[[T.buys,String(b)],[T.sells,String(sl)],[T.best,best>0?sol(best):"—"]]}
 else stats=man(trades)}
 return {sum:sum,pts:pts,rank:rank,stats:stats,wr:wr,verified:verified,title:(st.mode==="d"?st.day+" "+(EN?MN[f.m]:G[f.m].toUpperCase()):MN[f.m])+" "+f.y,vals:vals}}
@@ -73,14 +70,12 @@ text(name,504,624,RC[v.rank],400,12,3,true);spider(504-nw-36,605,27,RC[v.rank],w
 function loop(){if(!ov)return;draw(performance.now()/1000);raf=requestAnimationFrame(loop)}
 function setBg(url){if(!url){st.bg=null;return}var im=new Image();im.onload=function(){st.bg=im};im.src=url}
 function close(){cancelAnimationFrame(raf);ov&&ov.remove();ov=null;busy=false}
-function show(){if(ov)return;st.hide=false;st.mode="m";st.info=null;
-ov=el("div","position:fixed;inset:0;z-index:50;background:#050507;overflow-y:auto;padding:14px 14px 40px");
-var box=el("div","max-width:400px;margin:auto");ov.appendChild(box);
-var top=el("div","display:flex;justify-content:flex-end;margin-bottom:10px"),x=el("button","",T.close);x.onclick=close;top.appendChild(x);
+function show(host){close();st.hide=false;st.mode="m";st.info=null;
+ov=el("div");var box=ov;
 cv=el("canvas","width:100%;display:block;border-radius:18px;border:1px solid #ffffff14;aspect-ratio:4/5");cv.width=1080;cv.height=1350;cx=cv.getContext("2d");
 var msg=el("div","color:#ffd25a;min-height:20px;margin:10px 0;text-align:center",T.load);
 var row=function(){var r=el("div","display:flex;gap:8px;margin-top:8px");box.appendChild(r);return r},btn=function(r,label,fn){var b=el("button","flex:1",label);b.onclick=fn;r.appendChild(b);return b};
-box.append(top,cv,msg);
+box.append(cv,msg);
 var r1=row(),bm=btn(r1,T.month,function(){st.mode="m";marks()}),bd=btn(r1,T.day,function(){st.mode="d";marks()}),sel=el("select","display:none;width:100%;margin-top:8px;padding:12px;border-radius:12px;background:#141d31;color:#fff;border:0;font-size:16px");box.appendChild(sel);
 sel.onchange=function(){st.day=+sel.value};
 var r2=row(),bh=btn(r2,T.hide,function(){st.hide=!st.hide;marks()}),file=el("input","display:none");file.type="file";file.accept="image/*";box.appendChild(file);
@@ -97,10 +92,10 @@ if(mime){var r5=row();btn(r5,T.vid,function(){if(busy||!st.info)return;busy=true
 try{rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:4e6})}catch(_){busy=false;msg.textContent=T.err;return}
 rec.ondataavailable=function(e){e.data.size&&chunks.push(e.data)};rec.onstop=function(){if(ov!==cur)return;var type=mime.split(";")[0];send(new Blob(chunks,{type:type}),"onchain."+(type==="video/mp4"?"mp4":"webm"))};
 msg.textContent=T.rec;rec.start();setTimeout(function(){rec.state!=="inactive"&&rec.stop()},4100)})}
-document.body.appendChild(ov);setBg(saved(BG));marks();
+host.appendChild(ov);setBg(saved(BG));marks();
 var mine=ov;load().then(function(info){if(ov!==mine)return;st.info=info;var v=calc(),days=[];v.vals.forEach(function(val,d){if(val!==undefined)days.push(d)});
 days.forEach(function(d){var o=el("option","",d+" "+(EN?MN[info.m]:G[info.m])+" · "+(num(v.vals[d])||"0")+" SOL");o.value=d;sel.appendChild(o)});
 if(days.length){st.day=days[days.length-1];sel.value=st.day}else bd.disabled=true;
 msg.textContent=info.fail?T.werr:days.length?"":T.empty;marks();loop()})}
-open.onclick=show;
+window.ocLoad=load;window.ocCard={mount:show,unmount:close};
 })();

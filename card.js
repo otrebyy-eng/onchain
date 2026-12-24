@@ -15,7 +15,7 @@ function load(){var y=Y,m=Mo,key=y+"-"+String(m+1).padStart(2,"0"),manual=Object
 return walletAddr().then(function(w){var ck=w+key;if(cache[ck])return Object.assign({},cache[ck],{manual:manual});var base={y:y,m:m,manual:manual,days:{},coins:null,fail:false};
 if(!w||!tg||!tg.initData)return base;
 return post("/pnl",{w:w,m:key}).then(function(j){if(!j.d){base.fail=true;return base}base.days=j.d;
-return post("/month",{w:w,m:key}).then(function(k){if(k.coins){base.coins=k.coins;cache[ck]=base}return base}).catch(function(){return base})}).catch(function(){base.fail=true;return base})})}
+var tryM=function(n){var again=function(){return new Promise(function(r){setTimeout(r,1500)}).then(function(){return tryM(n-1)})};return post("/month",{w:w,m:key}).then(function(k){if(k.coins){base.coins=k.coins;cache[ck]=base;return base}if(n>0)return again();base.cfail=true;return base}).catch(function(){if(n>0)return again();base.cfail=true;return base})};return tryM(1)}).catch(function(){base.fail=true;return base})})}
 function r3(v){return Math.round(v*1000)/1000}
 function calc(){var f=st.info,len=new Date(f.y,f.m+1,0).getDate(),vals=[],trades=[],usedW=0,usedM=0,d;
 for(d=1;d<=len;d++){var w=f.days[d],t=(f.manual[d]&&f.manual[d].t)||[];

@@ -3,112 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>ONCHAIN — всё в одной паутине</title>
-<meta name="description" content="ONCHAIN: журнал сделок, девы, коллы, база кошельков и закрытое комьюнити для трейдеров мемкоинов на Solana. Приложение в Telegram и кабинет на сайте.">
-<meta property="og:title" content="ONCHAIN — всё в одной паутине">
-<meta property="og:description" content="Журнал сделок, девы, коллы и комьюнити для трейдеров мемкоинов на Solana.">
-<meta property="og:image" content="https://otrebyy-eng.github.io/onchain/s/seq/f47.jpg">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23060607'/%3E%3Cg fill='none' stroke='%23c9a35e' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M20 2v10M17 17l-6-5-3-6M23 17l6-5 3-6M16 20H9l-4-3M24 20h7l4-3M16 23l-6 5-2 7M24 23l6 5 2 7'/%3E%3C/g%3E%3Cellipse cx='20' cy='15.5' rx='3.2' ry='3' fill='%23c9a35e'/%3E%3Cellipse cx='20' cy='23' rx='4.6' ry='5.6' fill='%23c9a35e'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="s/seq/f00.jpg">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#050506">
+<title>ONCHAIN — мем-трейдинг без хаоса</title>
+<meta name="description" content="Журнал сделок, девы, коллы и закрытое комьюнити для тех, кто торгует мемкоины на Solana.">
+<meta property="og:title" content="ONCHAIN — мем-трейдинг без хаоса">
+<meta property="og:description" content="Журнал сделок, девы, коллы и закрытое комьюнити для тех, кто торгует мемкоины на Solana.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="s/ui.css?v=2">
-<link rel="stylesheet" href="s/site.css?v=5">
+<link rel="stylesheet" href="s/v3.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><g id="spi"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M20 0v11M17 17l-6-5-3-7M23 17l6-5 3-7M16 20H8L3 16M24 20h8l5-4M16 23l-6 5-2 8M24 23l6 5 2 8M17 26l-3 6v6M23 26l3 6v6"/></g><ellipse cx="20" cy="15.5" rx="3.2" ry="3" fill="currentColor"/><ellipse cx="20" cy="23" rx="4.6" ry="5.6" fill="currentColor"/></g></defs></svg>
-<div id="load"><div><span>ONCHAIN</span><div><b id="lb"></b></div></div></div>
-<div class="grain"></div><canvas id="field" aria-hidden="true"></canvas>
+<canvas id="threads" aria-hidden="true"></canvas>
+
 <header class="nav" id="nav">
- <a class="logo" href="#hero"><svg viewBox="0 0 40 40"><use href="#spi"/></svg>ONCHAIN</a>
- <nav class="links"><a href="#inside">Журнал</a><a href="#feat">Возможности</a><a href="#ranks">Ранги</a><a href="#plans">Тарифы</a><a href="#faq">Вопросы</a></nav>
- <a class="btn gh" id="enter" href="cabinet.html">Войти</a><a class="btn" href="https://t.me/onchain_miniapp_bot" target="_blank" rel="noopener">Открыть в Telegram</a>
+ <a class="logo" href="#top"><svg viewBox="0 0 40 40"><use href="#spi"/></svg>ONCHAIN</a>
+ <nav class="links"><a href="#features">Возможности</a><a href="#ui">Интерфейс</a><a href="#ranks">Ранги</a><a href="#plans">Тарифы</a><a href="#faq">Вопросы</a></nav>
+ <a class="btn ghost sm" id="enter" href="cabinet.html">Войти</a>
+ <a class="btn light sm" href="cabinet.html">Открыть кабинет</a>
 </header>
 
-<section id="intro">
- <div class="in-c">
-  <p class="in-k">Мемкоины на Solana, без шума</p>
-  <h1 class="mega">ONCHAIN</h1>
-  <p class="in-s">Журнал сделок, девы, коллы и закрытое комьюнити.<br>Всё, что нужно трейдеру, в одной паутине.</p>
-  <div class="row"><a class="btn gold" href="cabinet.html">Открыть кабинет</a><a class="btn gh" href="https://t.me/onchain_miniapp_bot" target="_blank" rel="noopener">Открыть в Telegram</a></div>
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-g">
+  <div class="hero-t">
+   <h1>Мем‑трейдинг.<br><span>Без хаоса.</span></h1>
+   <p>Журнал сделок, девы, коллы и закрытое комьюнити для тех, кто торгует мемкоины на Solana. Записал в телефоне, увидел на компьютере.</p>
+   <div class="row"><a class="btn light" href="cabinet.html">Открыть кабинет</a><a class="lnk" href="https://t.me/onchain_miniapp_bot" target="_blank" rel="noopener">Открыть в Telegram <i>→</i></a></div>
+  </div>
+  <div class="hero-i" id="heroi"><img id="spider" src="s/hero/spider.webp?v=1" alt="Хромированный паук на паутине" width="1600" height="1600" fetchpriority="high"></div>
  </div>
- <a class="in-down" href="#hero" aria-label="Дальше"><i></i></a>
-</section>
-<section id="hero"><div class="stick">
- <div id="par"><canvas id="seq"></canvas></div><div class="shade"></div><div id="glare" aria-hidden="true"></div>
- <div class="copy on" data-a="0" data-b=".2"><h2>Всё в одной<br>паутине.</h2><p>Журнал сделок, девы, коллы и закрытое комьюнити для тех, кто торгует мемкоины на Solana.</p><div class="row"><a class="btn gold" href="https://t.me/onchain_miniapp_bot" target="_blank" rel="noopener">Начать в Telegram</a><a class="ghost" href="cabinet.html">Войти в кабинет</a></div></div>
- <div class="copy" data-a=".3" data-b=".55"><h2>Открываешь,<br>и всё под рукой.</h2><p>Вход через Telegram. Сайт и приложение показывают одно и то же: записал в телефоне, увидел на компьютере.</p></div>
- <div class="copy sm" data-a=".66" data-b=".86"><h2>Каждая сделка.<br>Каждый дев.<br>Каждый день.</h2></div>
- <div class="hint" id="hint">ЛИСТАЙ<i></i></div>
- <div class="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-</div></section>
-
-<section id="inside"><div class="stick">
- <div class="cap"><h2>Журнал, который считает за тебя</h2><p>Нажимай на дни и вкладки: это живой пример, цифры выдуманные.</p></div>
- <div class="frame" id="frame"><iframe src="s/demo-journal.html" title="Журнал ONCHAIN, пример" loading="lazy"></iframe><div class="lab"><span>Пример журнала</span><span>Календарь, статистика, девы, карточка результата</span></div></div>
-</div></section>
-
-<section id="tunnel"><div class="stick">
- <div class="tglow"></div>
- <div class="world" id="world"></div>
- <div class="tcap" id="tcap"><h2>Всё, что нужно трейдеру.<br>В одном месте.</h2><p>Листай дальше и пролети сквозь ONCHAIN.</p></div>
-</div></section>
-
-
-<section id="feat"><div class="stick">
- <div class="ftop"><div><p class="kicker">Всё из приложения, теперь на компьютере</p><h2 class="h2">Что внутри ONCHAIN</h2></div><span class="fcount" id="fcount">01 / 07</span></div>
- <div class="track" id="track">
-  <article class="fc"><div class="glow"></div><div class="tx"><div><span class="num">01</span><h3>Журнал сделок</h3><p>Календарь месяца: каждый день подсвечен плюсом или минусом. Сделки, заметки, кошелёк дева и адрес монеты.</p><ul><li>Записи общие с приложением</li><li>Заметка к каждому дню</li><li>Итог месяца и ранг</li></ul></div><span class="tag">Journal и все тарифы</span></div><div class="vis"><img src="s/img/cal.jpg" alt="Календарь журнала" loading="lazy"></div></article>
-  <article class="fc"><div class="glow"></div><div class="tx"><div><span class="num">02</span><h3>Авто-учёт по кошельку</h3><p>Вставь публичный адрес Solana-кошелька, и прибыль по дням подтянется сама. По каждому дню видно монеты и их девов.</p><ul><li>Только публичный адрес</li><li>Никаких ключей и сид-фраз</li><li>График роста за месяц</li></ul></div><span class="tag">Journal и все тарифы</span></div><div class="vis"><img src="s/img/stats.jpg" alt="Статистика журнала" loading="lazy"></div></article>
-  <article class="fc"><div class="glow"></div><div class="tx"><div><span class="num">03</span><h3>Девы: с кем заходить</h3><p>Журнал сам считает, какие девы приносят прибыль, а к каким лучше не заходить. Винрейт, средний результат, все монеты дева.</p><ul><li>Сортировка и фильтры</li><li>Метка «в базе» для Gold</li></ul></div><span class="tag">Journal и все тарифы</span></div><div class="vis"><img src="s/img/devs2.jpg" alt="Девы за месяц" loading="lazy"></div></article>
-  <article class="fc"><div class="glow"></div><div class="tx"><div><span class="num">04</span><h3>База знаний</h3><p>Всё, что нужно новичку, в четырёх разделах. Без воды: словарь, мини-гайд, инструменты и стратегия.</p></div><span class="tag">Silver и выше</span></div><div class="vis"><div class="mini"><div class="sec"><b>Словарь</b><span>Термины мемкоинов простыми словами, с поиском</span></div><div class="sec"><b>Мини-гайд</b><span>Первые шаги: кошелёк, терминал, первая сделка</span></div><div class="sec"><b>Инструменты и сетап</b><span>Чем пользоваться и как настроить</span></div><div class="sec"><b>Стратегия</b><span>Размер входа, выход, риск</span></div></div></div></article>
-  <article class="fc"><div class="glow"></div><div class="tx"><div><span class="num">05</span><h3>Кошельки и аккаунты X</h3><p>База кошельков девов и трейдеров, за которыми стоит следить, и сотни аккаунтов X, где новости появляются раньше.</p><ul><li>Копирование в Axiom одной кнопкой</li><li>Фильтр девы и трейдеры</li></ul></div><span class="tag">Gold и Diamond</span></div><div class="vis"><div class="mini blur"><div class="r"><span class="ic">🦈</span><code>7xKX…gAsU</code><b>дев</b></div><div class="r"><span class="ic">🐳</span><code>5Q54…e4j1</code><b>трейдер</b></div><div class="r"><span class="ic">👻</span><code>9WzD…AWWM</code><b>дев</b></div><div class="r"><span class="ic">🦅</span><code>3NcX…p8Qe</code><b>трейдер</b></div><div class="r"><span class="ic">🦊</span><code>Fk2m…Yt7d</code><b>дев</b></div></div></div></article>
-  <article class="fc"><div class="glow"></div><div class="tx"><div><span class="num">06</span><h3>Call Bot и закрытая группа</h3><p>Как только дев из базы запускает новую монету, в группу приходит колл. Плюс общий чат и объявления.</p><ul><li>Только проверенные девы</li><li>Вход по личной ссылке</li></ul></div><span class="tag">Gold и Diamond</span></div><div class="vis"><div class="mini"><div class="bub"><b>Новый колл</b><br>Дев из базы запустил монету.<br>Тикер, адрес и кошелёк дева.<small>Call Bot, только что</small></div><div class="bub" style="margin-left:auto;border-radius:16px 16px 4px 16px;background:#1b1a14;border-color:#3a3220;color:#e8dcc0">Смотрю график 👀<small style="color:#9b8a63">Участник Gold</small></div><div class="bub">Объявление: разбор недели в пятницу.<small>Объявления</small></div></div></div></article>
-  <article class="fc"><div class="glow"></div><div class="tx"><div><span class="num">07</span><h3>Карточка результата</h3><p>Красивая карточка за месяц или день: со своим фоном, со скрытой суммой, если хочешь. Скачай или пришли себе в Telegram.</p></div><span class="tag">Journal и все тарифы</span></div><div class="vis"><img src="s/img/card.jpg" alt="Карточка результата" loading="lazy"></div></article>
- </div>
-</div></section>
-
-<section id="ranks"><div class="sec-h" style="text-align:center"><p class="kicker">Ранги паучков</p><h2 class="h2">Расти вместе с пауком</h2><p class="sub2" style="margin:16px auto 0">Ранг считается сам по чистой прибыли за месяц. Каждый месяц начинаешь заново.</p></div>
- <div class="rk" id="rk">
-  <div class="rc"><svg viewBox="0 0 40 40"><use href="#spi" style="color:#8f8b84"/></svg><span class="lv">Уровень 1</span><h3>Малыш</h3><div class="th">0<small>SOL</small></div><p>Старт. Записывай каждую сделку.</p><i class="ln"></i></div>
-  <div class="rc"><svg viewBox="0 0 40 40"><use href="#spi" style="color:#d9d3c7"/></svg><span class="lv">Уровень 2</span><h3>Вдова</h3><div class="th">10<small>SOL</small></div><p>Злая и точная. Ты уже в плюсе.</p><i class="ln"></i></div>
-  <div class="rc"><svg viewBox="0 0 40 40"><use href="#spi" style="color:#e6c98f"/></svg><span class="lv">Уровень 3</span><h3>Золотой</h3><div class="th">50<small>SOL</small></div><p>Король паутины.</p><i class="ln"></i></div>
-  <div class="rc"><svg viewBox="0 0 40 40"><use href="#spi" style="color:#a9d0ff"/></svg><span class="lv">Уровень 4</span><h3>Алмазный</h3><div class="th">100<small>SOL</small></div><p>Божество. Таких единицы.</p><i class="ln"></i></div>
+ <div class="wrap">
+  <a class="win" id="win" href="cabinet.html" aria-label="Открыть кабинет">
+   <div class="bar"><i></i><i></i><i></i><span>Журнал · декабрь 2026</span></div>
+   <div class="scr"><iframe src="s/demo-journal.html" title="Пример журнала" tabindex="-1" loading="eager"></iframe></div>
+  </a>
  </div>
 </section>
 
-<section id="plans"><div class="stick">
- <div class="pcap"><h2>Выбери свой уровень</h2><p>Оплата в USDT или SOL. Доступ открывается сам за пару минут.</p></div>
- <div class="wheel" id="wheel">
-  <article class="plan"><span class="tg">Только журнал</span><h3>Journal</h3><div class="pr">$9<small>в месяц</small></div><ul><li>Календарь сделок</li><li>Авто-учёт по кошельку</li><li>Статистика и девы</li><li>Карточка результата</li></ul><a class="btn" href="cabinet.html#pay-journal">Выбрать</a></article>
-  <article class="plan"><span class="tg">Старт</span><h3>Silver</h3><div class="pr">$20<small>в месяц</small></div><ul><li>Журнал целиком</li><li>База знаний новичка</li><li>Ранги паучков</li><li>Поддержка</li></ul><a class="btn" href="cabinet.html#pay-silver">Выбрать</a></article>
-  <article class="plan gold"><span class="tg">Я уже торгую</span><h3>Gold</h3><div class="pr">$50<small>в месяц</small></div><ul><li>Всё из Silver</li><li>Call Bot: коллы от девов</li><li>База кошельков и аккаунтов X</li><li>Закрытая группа</li></ul><a class="btn gold" href="cabinet.html#pay-gold">Выбрать</a></article>
-  <article class="plan dia"><span class="tg">С ментором</span><h3>Diamond</h3><div class="pr">$200<small>в месяц</small></div><ul><li>Всё из Gold</li><li>Личные занятия</li><li>Разбор твоих сделок</li><li>Прямая связь</li></ul><a class="btn" href="https://t.me/veyyronn7" target="_blank" rel="noopener">Записаться</a></article>
- </div>
-</div></section>
-
-
-<section id="faq"><div class="sec-h" style="text-align:center"><p class="kicker">Вопросы</p><h2 class="h2">Коротко о главном</h2></div>
- <div class="faq">
-  <details><summary>Как войти на сайт?</summary><p>Нажми «Войти», потом «Войти через Telegram». Бот пришлёт личную ссылку, открой её на компьютере. Вход действует 30 дней. Пароль не нужен.</p></details>
-  <details><summary>Записи в приложении и на сайте общие?</summary><p>Да. Журнал хранится на сервере ONCHAIN: записал сделку в телефоне, увидел её на компьютере, и наоборот.</p></details>
-  <details><summary>Безопасно ли подключать кошелёк?</summary><p>Мы берём только публичный адрес, по нему видно сделки, но ничего нельзя сделать с деньгами. Сид-фразу и приватный ключ никто из ONCHAIN никогда не спросит. Если спрашивают, это мошенник.</p></details>
-  <details><summary>Как оплатить?</summary><p>В SOL или USDT (сети Solana и TRC20) прямо на сайте или в приложении. Каждый заказ получает свою сумму, и доступ открывается сам за пару минут после оплаты.</p></details>
-  <details><summary>Есть бесплатный доступ?</summary><p>Иногда по приглашению: два дня Silver с группой и Call Bot и пять дней журнала. Следи за нашим Telegram.</p></details>
-  <details><summary>Это финансовый совет?</summary><p>Нет. Мемкоины очень рискованны, можно потерять всё вложенное. Коллы и база — это информация для твоего решения, а не призыв покупать.</p></details>
+<section class="sec" id="about">
+ <div class="wrap">
+  <p class="k">01 / О продукте</p>
+  <h2>Одно приложение.<br>Твой следующий ход.</h2>
+  <p class="lead">ONCHAIN собирает в одном месте всё, что нужно трейдеру мемкоинов: честный журнал, статистику по девам, базу знаний и коллы. Без лишних экранов и без шума.</p>
  </div>
 </section>
 
-<section id="cta">
- <svg class="web" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#c9a35e" stroke-width=".8" id="webg"></g></svg>
- <div><h2>Заходи<br>в паутину.</h2><p>Два дня бесплатно по приглашению. Дальше решаешь сам.</p><a class="btn gold" href="https://t.me/onchain_miniapp_bot" target="_blank" rel="noopener">Открыть в Telegram</a></div>
+<section class="sec" id="features">
+ <div class="wrap">
+  <p class="k">02 / Возможности</p>
+  <h2>Сделано для точности.</h2>
+  <div class="grid3">
+   <a class="gc" href="cabinet.html#journal"><svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="20" rx="3"/><path d="M5 12h22M11 3v6M21 3v6M10 18h4M18 18h4"/></svg><h3>Журнал сделок</h3><p>Календарь месяца: каждый день подсвечен прибылью или убытком. Монеты, девы, заметки и ранг месяца.</p></a>
+   <a class="gc" href="cabinet.html#journal"><svg viewBox="0 0 32 32"><path d="M5 9h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h16"/><circle cx="22" cy="18" r="1.6"/></svg><h3>Авто-учёт по кошельку</h3><p>Вставь публичный адрес Solana-кошелька, и прибыль по дням подтянется сама. Ключи и сид-фразы не нужны.</p></a>
+   <a class="gc" href="cabinet.html#journal"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4"/><circle cx="7" cy="24" r="3"/><circle cx="25" cy="24" r="3"/><path d="M14 12l-5 9M18 12l5 9M10 24h12"/></svg><h3>Девы: с кем заходить</h3><p>Журнал сам считает, какие девы приносят прибыль, а к каким лучше не заходить. Винрейт и все монеты дева.</p></a>
+   <a class="gc" href="cabinet.html#base"><svg viewBox="0 0 32 32"><path d="M16 8c-3-2-7-3-11-3v19c4 0 8 1 11 3 3-2 7-3 11-3V5c-4 0-8 1-11 3zM16 8v19"/></svg><h3>База знаний</h3><p>Всё, что нужно новичку, в четырёх разделах: словарь, мини-гайд, инструменты и стратегия. Без воды.</p></a>
+   <a class="gc" href="cabinet.html#wallets"><svg viewBox="0 0 32 32"><path d="M16 4l11 6-11 6L5 10l11-6zM5 16l11 6 11-6M5 22l11 6 11-6"/></svg><h3>Кошельки и аккаунты X</h3><p>База кошельков девов и трейдеров и сотни аккаунтов X, где новости появляются раньше. Копирование в Axiom одной кнопкой.</p></a>
+   <a class="gc" href="cabinet.html#calls"><svg viewBox="0 0 32 32"><path d="M16 4a8 8 0 0 0-8 8v5l-3 5h22l-3-5v-5a8 8 0 0 0-8-8zM13 26a3 3 0 0 0 6 0"/></svg><h3>Call Bot и группа</h3><p>Как только дев из базы запускает монету, в закрытую группу приходит колл. Плюс общий чат и объявления.</p></a>
+  </div>
+ </div>
 </section>
-<footer class="foot"><div><a class="logo" href="#hero" style="margin-bottom:14px"><svg viewBox="0 0 40 40" style="width:28px;height:28px;color:var(--br)"><use href="#spi"/></svg>ONCHAIN</a><p>Журнал, девы, коллы и комьюнити для трейдеров мемкоинов на Solana.</p></div><div><b>Разделы</b><a href="cabinet.html">Кабинет</a><a href="#feat">Возможности</a><a href="#plans">Тарифы</a><a href="#faq">Вопросы</a></div><div><b>Связь</b><a href="https://t.me/onchain_miniapp_bot" target="_blank" rel="noopener">Бот в Telegram</a><a href="https://t.me/veyyronn7" target="_blank" rel="noopener">Поддержка</a><a href="https://discord.gg/kW2evKwc6E" target="_blank" rel="noopener">Discord</a></div><div class="legal"><span>ONCHAIN 2026</span><span>Не финансовый совет. Мемкоины — высокий риск, можно потерять все вложения.</span></div></footer>
 
-<script src="s/site.js?v=6"></script>
-<script src="s/field.js?v=3"></script>
-<script src="s/spider2.js?v=2" defer></script>
-<script src="s/steps.js?v=4"></script>
+<section class="sec" id="ui">
+ <div class="wrap">
+  <p class="k">03 / Интерфейс</p>
+  <h2>Вот так это выглядит.</h2>
+  <div class="gal">
+   <figure class="shot s1"><img src="s/img/cal.jpg" alt="Календарь журнала" loading="lazy"><figcaption>Календарь</figcaption></figure>
+   <figure class="shot s2"><img src="s/img/devs.jpg" alt="Статистика по девам" loading="lazy"><figcaption>Девы</figcaption></figure>
+   <figure class="shot s3"><img src="s/img/stats.jpg" alt="Статистика и график роста" loading="lazy"><figcaption>Статистика</figcaption></figure>
+   <figure class="shot s4"><img src="s/img/card.jpg" alt="Карточка результата" loading="lazy"><figcaption>Карточка результата</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="ranks">
+ <div class="wrap">
+  <p class="k">04 / Ранги</p>
+  <h2>Расти вместе с пауком.</h2>
+  <p class="lead">Ранг считается сам по чистой прибыли за месяц. Каждый месяц начинаешь заново.</p>
+  <div class="grid4">
+   <a class="gc rk" href="cabinet.html#journal"><svg viewBox="0 0 40 40" style="color:#9a9aa2"><use href="#spi"/></svg><small>Уровень 1</small><h3>Малыш</h3><b>0 <i>SOL</i></b><p>Старт. Записывай каждую сделку.</p></a>
+   <a class="gc rk" href="cabinet.html#journal"><svg viewBox="0 0 40 40" style="color:#cfcfd6"><use href="#spi"/></svg><small>Уровень 2</small><h3>Вдова</h3><b>10 <i>SOL</i></b><p>Злая и точная. Ты уже в плюсе.</p></a>
+   <a class="gc rk" href="cabinet.html#journal"><svg viewBox="0 0 40 40" style="color:#e8d9b4"><use href="#spi"/></svg><small>Уровень 3</small><h3>Золотой</h3><b>50 <i>SOL</i></b><p>Король паутины.</p></a>
+   <a class="gc rk" href="cabinet.html#journal"><svg viewBox="0 0 40 40" style="color:#b9dcff"><use href="#spi"/></svg><small>Уровень 4</small><h3>Алмазный</h3><b>100 <i>SOL</i></b><p>Божество. Таких единицы.</p></a>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="plans">
+ <div class="wrap">
+  <p class="k">05 / Тарифы</p>
+  <h2>Выбери свой уровень.</h2>
+  <p class="lead">Оплата в USDT или SOL. Доступ открывается сам за пару минут.</p>
+  <div class="grid4 plans">
+   <article class="gc pl"><small>Только журнал</small><h3>Journal</h3><div class="pr">$9<i>/ мес</i></div><ul><li>Календарь сделок</li><li>Авто-учёт по кошельку</li><li>Статистика и девы</li><li>Карточка результата</li></ul><a class="btn ghost" href="cabinet.html#pay-journal">Выбрать</a></article>
+   <article class="gc pl"><small>Старт</small><h3>Silver</h3><div class="pr">$20<i>/ мес</i></div><ul><li>Журнал целиком</li><li>База знаний новичка</li><li>Ранги паучков</li><li>Поддержка</li></ul><a class="btn ghost" href="cabinet.html#pay-silver">Выбрать</a></article>
+   <article class="gc pl hot"><small>Я уже торгую</small><h3>Gold</h3><div class="pr">$50<i>/ мес</i></div><ul><li>Всё из Silver</li><li>Call Bot: коллы от девов</li><li>База кошельков и аккаунтов X</li><li>Закрытая группа</li></ul><a class="btn light" href="cabinet.html#pay-gold">Выбрать</a></article>
+   <article class="gc pl"><small>С ментором</small><h3>Diamond</h3><div class="pr">$200<i>/ мес</i></div><ul><li>Всё из Gold</li><li>Личные занятия</li><li>Разбор твоих сделок</li><li>Прямая связь</li></ul><a class="btn ghost" href="https://t.me/veyyronn7" target="_blank" rel="noopener">Записаться</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="faq">
+ <div class="wrap narrow">
+  <p class="k">06 / Вопросы</p>
+  <h2>Коротко о главном.</h2>
+  <div class="faq">
+   <details><summary>Безопасно ли подключать кошелёк?</summary><p>Мы берём только публичный адрес. По нему видно сделки, но ничего нельзя сделать с деньгами. Сид-фразу и приватный ключ никто из ONCHAIN никогда не спросит. Если спрашивают, это мошенник.</p></details>
+   <details><summary>Как оплатить?</summary><p>В SOL или USDT (сети Solana и TRC20) прямо на сайте или в приложении. Каждый заказ получает свою сумму, и доступ открывается сам за пару минут после оплаты.</p></details>
+   <details><summary>Есть бесплатный доступ?</summary><p>Иногда по приглашению: два дня Silver с группой и Call Bot и пять дней журнала. Следи за нашим Telegram.</p></details>
+   <details><summary>Это финансовый совет?</summary><p>Нет. Мемкоины очень рискованны, можно потерять всё вложенное. Коллы и база — это информация для твоего решения, а не призыв покупать.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="sec cta" id="community">
+ <div class="wrap">
+  <p class="k">07 / Сообщество</p>
+  <h2 class="big">Найди свою паутину.</h2>
+  <p class="lead">Два дня бесплатно по приглашению. Дальше решаешь сам.</p>
+  <div class="row c"><a class="btn light" href="https://t.me/onchain_miniapp_bot" target="_blank" rel="noopener">Открыть в Telegram</a><a class="btn ghost" href="https://discord.gg/kW2evKwc6E" target="_blank" rel="noopener">Discord</a></div>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="wrap fg">
+  <div><a class="logo" href="#top"><svg viewBox="0 0 40 40"><use href="#spi"/></svg>ONCHAIN</a><p>Журнал, девы, коллы и комьюнити для трейдеров мемкоинов на Solana.</p></div>
+  <div><h4>Продукт</h4><a href="#features">Возможности</a><a href="#plans">Тарифы</a><a href="cabinet.html">Кабинет</a></div>
+  <div><h4>Ресурсы</h4><a href="https://t.me/onchain_miniapp_bot" target="_blank" rel="noopener">Telegram-бот</a><a href="https://discord.gg/kW2evKwc6E" target="_blank" rel="noopener">Discord</a></div>
+  <div><h4>Связь</h4><a href="https://t.me/veyyronn7" target="_blank" rel="noopener">Поддержка</a></div>
+ </div>
+ <div class="wrap fine"><span>Торговля мемкоинами очень рискованна. Это не финансовый совет.</span><span>© 2026 ONCHAIN</span></div>
+</footer>
+<script src="s/v3.js?v=1"></script>
 </body>
 </html>

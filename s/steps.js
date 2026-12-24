@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* ---------- шаги ---------- */
-const PLAN={hero:{l:'Начало',p:[0,.42,.76]},inside:{l:'Журнал',p:[.42]},tunnel:{l:'Внутри',p:[.06,.6]},
+const PLAN={intro:{l:'ONCHAIN'},hero:{l:'Начало',p:[0,.42,.76]},inside:{l:'Журнал',p:[.42]},tunnel:{l:'Внутри',p:[.06,.6]},
  feat:{l:'Возможности',p:[0,1,2,3,4,5,6].map(i=>.04+.92*i/6)},ranks:{l:'Ранги'},plans:{l:'Тарифы',p:[0,1,2,3].map(i=>.08+.84*i/3)},faq:{l:'Вопросы'},cta:{l:'Заходи'}};
 let ST=[],cur=0,anim=null;
 function build(){ST=[];const vh=innerHeight,max=document.documentElement.scrollHeight-vh;

@@ -3,7 +3,7 @@ const N=48,SCR=[[0.3446, 0.3949], [0.6554, 0.3949], [0.6613, 0.7398], [0.3387, 0
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},lerp=(a,b,t)=>a+(b-a)*t;
 /* frames */
 const F=[];let got=0;
-for(let i=0;i<N;i++){const im=new Image();im.onload=()=>{got++;$('#lb').style.width=got/N*100+'%';if(got===N){$('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),900);draw(true)}};im.src='s/seq/f'+String(i).padStart(2,'0')+'.jpg';F[i]=im}
+for(let i=0;i<N;i++){const im=new Image();im.onload=()=>{got++;$('#lb').style.width=got/N*100+'%';if(got===N){$('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),900);draw(true)}};im.src='s/seq/f'+String(i).padStart(2,'0')+'.jpg?v=2';F[i]=im}
 const cv=$('#seq'),g=cv.getContext('2d');let W,H,dpr;
 function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;fitFrame();buildTunnel();draw(true)}
 let lastI=-1,lastS=-1;

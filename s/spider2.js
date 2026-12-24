@@ -2,13 +2,13 @@
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
 const C=Object.assign({x:.9,px:null,min:.16,max:.42,size:150,z:40,shy:true},window.OC_SP||{});
-const FR=32,COLS=8,CW=280,CH=350,TOP=.22; /* TOP: где на кадре брюшко (точка крепления нити), доля высоты */
+const FR=48,COLS=8,CW=400,CH=500,TOP=.22; /* TOP: где на кадре брюшко (точка крепления нити), доля высоты */
 const wrap=document.createElement('div');wrap.className='sp2';wrap.setAttribute('aria-hidden','true');
 wrap.innerHTML='<i class="th"></i><b class="bd"></b>';document.body.appendChild(wrap);
 const th=wrap.querySelector('.th'),bd=wrap.querySelector('.bd');
 const st=document.createElement('style');st.textContent=`.sp2{position:fixed;left:0;top:0;width:0;height:0;z-index:${C.z};pointer-events:none}
 .sp2 .th{position:absolute;left:0;top:0;width:1px;background:linear-gradient(rgba(230,201,143,.0),rgba(230,201,143,.55) 30%,rgba(240,225,190,.8));transform-origin:0 0}
-.sp2 .bd{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;background:url(s/sp/sheet.webp) 0 0/${COLS*100}% ${Math.ceil(FR/COLS)*100}% no-repeat;filter:drop-shadow(0 18px 24px rgba(0,0,0,.65));transform-origin:50% ${TOP*100}%}`;
+.sp2 .bd{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;background:url(s/sp/sheet.webp?v=2) 0 0/${COLS*100}% ${Math.ceil(FR/COLS)*100}% no-repeat;filter:drop-shadow(0 18px 24px rgba(0,0,0,.65));transform-origin:50% ${TOP*100}%}`;
 document.head.appendChild(st);
 let W,H,ax,len,tlen,ang=0,av=0,yaw=0,tyaw=0,mx=-1e4,my=-1e4,lastS=scrollY,sv=0,scared=0,spin=0,t0=performance.now();
 const sz=()=>{W=innerWidth;H=innerHeight;const s=C.size*(W<820?.7:1);bd.style.width=s+'px';bd.style.height=s*CH/CW+'px';ax=C.px!=null?C.px:W*C.x};
@@ -40,6 +40,6 @@ function tick(t){const dt=Math.min(.05,(t-(tick.l||t))/1000)||.016;tick.l=t;cons
  th.style.height=len+'px';th.style.transform=`translate(${ax}px,0) rotate(${-ang}rad)`;
  bd.style.transform=`translate(${sx-w/2}px,${sy-h*TOP}px) rotate(${-ang*.9}rad) scale(${br})`;
  requestAnimationFrame(tick)}
-const im=new Image();im.onload=()=>requestAnimationFrame(tick);im.src='s/sp/sheet.webp';
+const im=new Image();im.onload=()=>requestAnimationFrame(tick);im.src='s/sp/sheet.webp?v=2';
 window.OCSpider={celebrate(){spin=1;av+=.05},drop(){tlen=Math.min(H*C.max,len+H*.15)}};
 })();

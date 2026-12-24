@@ -65,5 +65,5 @@ function tick(){const th=secP($('#hero')),tt=secP($('#tunnel')),tp=secP($('#plan
 addEventListener('resize',()=>{lastI=-1;size()});size();requestAnimationFrame(tick);
 addEventListener('load',fitFrame);
 window.__oc={secP};
-window.OC_SP=innerWidth>820?{x:.045,size:118,min:.14,max:.34}:{x:.88,size:90,min:.06,max:.16};
+window.OC_SP=innerWidth>820?{x:.05,size:175,min:.16,max:.36}:{x:.88,size:90,min:.06,max:.16};
 })();

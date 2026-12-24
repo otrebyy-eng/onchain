@@ -97,3 +97,9 @@ details p{margin:0 0 24px;color:#9b9ba4;max-width:680px}
 }
 @media (max-width:560px){.grid4{grid-template-columns:1fr}.nav .btn.ghost{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+#hv{position:absolute;inset:0;will-change:transform;transform-origin:42% 50%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+.hero-i #hv>img#spider{filter:none}
+#crawl{position:absolute;left:15%;top:0;width:63%;height:92%;transform-origin:42% 52%;will-change:transform}
+.hero-i #crawl img{position:absolute;inset:0;width:100%;height:100%;display:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+.hero-i #crawl img.on{display:block}

@@ -10,7 +10,7 @@ fit();addEventListener('resize',fit);
 /* свет в стеклянных карточках */
 $$('.gc,.shot').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}));
 /* паук: за мышкой и дыхание */
-const sp=$('#spider'),hi=$('#heroi');let mx=0,my=0,qx=0,qy=0,t0=performance.now();
+const sp=$('#hv'),hi=$('#heroi'),cr=$('#crawl'),fr=$$('#crawl img');let fcur=0;let mx=0,my=0,qx=0,qy=0,t0=performance.now();
 if(!touch&&!RM)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 /* нити */
 const cv=$('#threads'),g=cv.getContext('2d');let W,H,D,E=[],N=[],F=[],mouse={x:-1e4,y:-1e4},docH=0;
@@ -46,7 +46,17 @@ function drawFan(f){g.strokeStyle='rgba(255,255,255,.07)';g.lineWidth=.8;const s
 let last=performance.now();
 function frame(t){requestAnimationFrame(frame);const sy=scrollY,dt=Math.min(.04,(t-last)/1000);last=t;
  /* паук */
- qx+=(mx-qx)*.06;qy+=(my-qy)*.06;const T=(t-t0)/1000;
+ qx+=(mx-qx)*.06;qy+=(my-qy)*.06;const T=Math.max(0,(t-t0)/1000);
+ if(cr&&!RM){/* паук ходит по паутине: вперёд, разворот, назад */
+  const P=16,u=(T%P),ez=x=>x<0?0:x>1?1:x*x*(3-2*x);let dist=0,rot=0;
+  const seg=(a,b)=>ez((u-a)/(b-a));
+  const w1=seg(0,4.5),w2=seg(8,12.5);dist=w1-w2;rot=180*(seg(5.5,7.2)-seg(13.3,15));
+  const L=hi.offsetWidth*.075*dist;
+  let f=0;const moving=(u<4.6)||(u>8&&u<12.6)||(u>5.5&&u<7.2)||(u>13.3&&u<15);
+  if(moving)f=Math.floor(T*7)%8;
+  if(f!==fcur){fr[fcur].classList.remove('on');fr[f].classList.add('on');fcur=f}
+  cr.style.transform=`translate(0,${(-L).toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(.5)`;
+ }else if(cr){cr.style.transform='scale(.5)'}
  sp.style.transform=`translate3d(${(qx*-26).toFixed(1)}px,${(qy*-18+Math.sin(T*.9)*5).toFixed(1)}px,0) rotate(${(qx*3.2+Math.sin(T*.5)*.6).toFixed(2)}deg) scale(1.02)`;
  /* нити */
  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);

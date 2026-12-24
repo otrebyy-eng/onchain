@@ -103,3 +103,10 @@ details p{margin:0 0 24px;color:#9b9ba4;max-width:680px}
 #crawl{position:absolute;left:15%;top:0;width:63%;height:92%;transform-origin:42% 52%;will-change:transform}
 .hero-i #crawl img{position:absolute;inset:0;width:100%;height:100%;display:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
 .hero-i #crawl img.on{display:block}
+
+#web3d{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0;-webkit-mask:linear-gradient(to bottom,#000 72%,transparent 100%),linear-gradient(to right,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 22%,#000 55%);-webkit-mask-composite:source-in;mask:linear-gradient(to bottom,#000 72%,transparent 100%),linear-gradient(to right,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 22%,#000 55%);mask-composite:intersect}
+.hero .hero-g,.hero .wrap{position:relative;z-index:1}
+.hero.gl .hero-i{display:none}
+.hero.gl .hero-g{grid-template-columns:1fr;min-height:560px}
+@media (max-width:900px){.hero.gl .hero-g{min-height:0;padding-top:200px}.hero.gl .hero-t{margin-top:0}}
+@media (max-width:900px){#web3d{-webkit-mask:linear-gradient(to bottom,#000 30%,rgba(0,0,0,.22) 58%,transparent 92%);mask:linear-gradient(to bottom,#000 30%,rgba(0,0,0,.22) 58%,transparent 92%)}}

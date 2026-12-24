@@ -1,5 +1,3 @@
-window.OC_SPIDER=innerWidth>820?{side:.9,minLen:.12,maxLen:.42,scale:.95,z:45,rmin:.74,rmax:.96}:{side:.9,minLen:.08,maxLen:.2,scale:.55,z:45,roam:false};
-
 (()=>{
 const N=48,SCR=[[0.3446, 0.3949], [0.6554, 0.3949], [0.6613, 0.7398], [0.3387, 0.7398]],RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},lerp=(a,b,t)=>a+(b-a)*t;
@@ -11,7 +9,7 @@ function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c
 let lastI=-1,lastS=-1;
 function draw(force){const p=heroP,i=Math.round(clamp(p/.86,0,1)*(N-1));const im=F[i];if(!im||!im.complete)return;
  if(!force&&i===lastI)return;lastI=i;
- const iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(W/iw,H/ih);g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);g.drawImage(im,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s)}
+ const iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(W/iw,H/ih);g.setTransform(dpr,0,0,dpr,0,0);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.fillStyle='#000';g.fillRect(0,0,W,H);g.drawImage(im,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s)}
 /* zoom into screen at the end of hero */
 function heroZoom(p){const k=sm(.86,1,p);if(k<=0){cv.style.transform='';cv.style.opacity=1;return}
  const iw=1280,ih=720,s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=(H-ih*s)/2;const pts=SCR.map(q=>[ox+q[0]*iw*s,oy+q[1]*ih*s]);
@@ -43,16 +41,12 @@ function wheel(p){const n=plans.length,R=Math.min(innerWidth*.42,520),a=lerp(25,
 
 /* features: horizontal track driven by vertical scroll */
 const track=$('#track'),fcs=$$('.fc');let fP=0;
-function feat(p){if(!track)return;const max=track.scrollWidth-innerWidth+innerWidth*.06;track.style.transform=`translateX(${-max*sm(.04,.96,p)}px)`;
- const i=Math.min(fcs.length-1,Math.round(sm(.04,.96,p)*(fcs.length-1)));$('#fcount').textContent=String(i+1).padStart(2,'0')+' / '+String(fcs.length).padStart(2,'0')}
+function feat(p){if(!track)return;const n=fcs.length,t=clamp((p-.04)/.92,0,1)*(n-1),i0=Math.floor(t),i1=Math.min(n-1,i0+1),f=t-i0;
+ const cx=c=>c.offsetLeft+c.offsetWidth/2-innerWidth/2,x=lerp(cx(fcs[i0]),cx(fcs[i1]),f);track.style.transform=`translateX(${-x}px)`;
+ const i=Math.round(t);fcs.forEach((c,k)=>c.classList.toggle('cur',k===i));$('#fcount').textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')}
 fcs.forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');if(!RM)c.style.transform=`perspective(1600px) rotateY(${(x-.5)*5}deg) rotateX(${(.5-y)*4}deg)`});c.addEventListener('pointerleave',()=>{c.style.transform=''})});
 /* ranks appear */
 if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});$$('.rc').forEach(r=>io.observe(r))}else $$('.rc').forEach(r=>r.classList.add('in'));
-/* silk thread that follows the cursor */
-(()=>{const c=$('#trail');if(!c||RM||matchMedia('(pointer:coarse)').matches)return;const g=c.getContext('2d');let pts=[],w,h,d;const rs=()=>{d=Math.min(2,devicePixelRatio||1);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d};rs();addEventListener('resize',rs);
- addEventListener('pointermove',e=>{pts.push({x:e.clientX,y:e.clientY,t:performance.now()});if(pts.length>40)pts.shift()},{passive:true});
- (function fr(){const now=performance.now();pts=pts.filter(p=>now-p.t<700);g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);if(pts.length>2){g.lineCap='round';for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],k=1-(now-b.t)/700;g.strokeStyle=`rgba(236,226,200,${k*.35})`;g.lineWidth=k*1.2;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
-  const L=pts[pts.length-1];g.fillStyle='rgba(230,201,143,.5)';g.beginPath();g.arc(L.x,L.y,1.6,0,7);g.fill()}requestAnimationFrame(fr)})()})();
 /* signed in? */
 try{if(localStorage.getItem('oc_web')){const e=$('#enter');e.textContent='Кабинет';e.classList.add('gold');e.classList.remove('gh')}}catch(_){}
 
@@ -66,8 +60,9 @@ function tick(){const th=secP($('#hero')),tt=secP($('#tunnel')),tp=secP($('#plan
  $('#hint').style.opacity=heroP<.03?1:0;
  $$('.prog b').forEach((b,i)=>b.style.transform=`scaleY(${clamp(heroP*4-i,0,1)})`);
  $('#nav').classList.toggle('solid',scrollY>40);
- const fz=lerp(.92,1,sm(0,.35,iP));$('#frame').style.transform=`scale(${fz})`;$('#inside .cap').style.opacity=1-sm(.6,.9,iP);
+ const fz=lerp(.92,1,sm(0,.35,iP));$('#frame').style.transform=fz>.999?'none':`scale(${fz})`;$('#inside .cap').style.opacity=1-sm(.6,.9,iP);
  tunnel(tP);wheel(pP);const tf=secP($('#feat'));fP+=(tf-fP)*k;feat(fP);requestAnimationFrame(tick)}
 addEventListener('resize',()=>{lastI=-1;size()});size();requestAnimationFrame(tick);
 addEventListener('load',fitFrame);
+window.__oc={secP};
 })();

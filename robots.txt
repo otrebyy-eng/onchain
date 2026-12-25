@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /cabinet
+Sitemap: https://onchainspider.com/sitemap.xml

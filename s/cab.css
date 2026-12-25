@@ -204,7 +204,7 @@ tbody tr{transition:background .12s}tbody tr:hover{background:var(--s2)}
 .modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(4,4,5,.72);backdrop-filter:blur(6px)}
 .mbox{position:relative;width:min(560px,94vw);max-height:92vh;overflow:auto;background:var(--s1);border:1px solid var(--ln2);border-radius:20px;padding:26px}
 .mbox.wide{width:min(520px,96vw);height:min(860px,92vh);padding:0;overflow:hidden}
-.mbox.wide iframe{width:100%;height:100%;border:0;background:#fff}
+.mbox.wide iframe{width:100%;height:100%;border:0;background:#fff}.mbox.wide #mc{height:100%}
 .mx{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--s3);color:var(--tx);z-index:2}
 .mbox h3{font:600 20px var(--d);margin-bottom:8px}.mbox p{color:var(--mu);margin-bottom:14px}
 @media (max-width:1180px){.work{grid-template-columns:1fr}.day{position:static;max-height:none}.plans{grid-template-columns:repeat(2,1fr)}.c3,.c4,.c5,.c6,.c7,.c8{grid-column:1/-1}.tiles{grid-template-columns:repeat(2,1fr)}.cardw,.bwrap{grid-template-columns:1fr}.bnav{position:static}}

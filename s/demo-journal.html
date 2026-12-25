@@ -974,7 +974,7 @@ function drawFG(g,m){const R=RSK[m.rk],W=1600,H=900;g.clearRect(0,0,W,H);g.textB
  else T('мало данных для графика',px+26,py2+112,'500 22px Onest','rgba(236,230,218,.4)');
  }
  /* footer */
- if(show.link)T('t.me/onchain_miniapp_bot',100,862,'500 25px Onest','rgba(236,230,218,.5)');T('Не гарантия дохода',1500,862,'500 22px Onest','rgba(236,230,218,.35)','right');
+ if(show.link)T('t.me/onchain_miniapp_bot',100,862,'500 25px Onest','rgba(236,230,218,.5)');
  /* frame */
  rr_(g,22,22,W-44,H-44,34);g.strokeStyle=`rgba(${R.g},.5)`;g.lineWidth=2;g.stroke();rr_(g,30,30,W-60,H-60,28);g.strokeStyle='rgba(255,255,255,.06)';g.lineWidth=1;g.stroke()}
 function frame(g,t,ex){const m=CD.m;if(!m)return;const R=RSK[m.rk];g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(CD.bg,0,0);

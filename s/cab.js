@@ -114,12 +114,7 @@ function stats(days){var act=days.filter(function(d){return d.has}),tot=act.redu
 /* ---------- journal view ---------- */
 var J={y:TODAY.getFullYear(),mo:TODAY.getMonth(),sel:TODAY.getDate(),tab:0,M:null,side:1,dvs:'v',dvf:'all',per:'m',hide:false,bg:ls('oc_cbg')||'w'};
 function journal(v){if(ACC.loaded&&!canJournal()){head(v,'Журнал');lockView(v,'Журнал закрыт','Журнал сделок открывается с тарифом Journal ($9) или любой подпиской. Записи из приложения появятся здесь сами.','Journal');return}
- v.innerHTML='<div class="jbar"><div class="sumline" id="jsum"></div><div class="tabs" id="jtabs"><button data-t="0">Календарь</button><button data-t="1">Статистика</button><button data-t="2">Девы</button><button data-t="3">Карточка</button></div>'+
- '<div class="month" style="margin-left:auto"><button class="ib" id="jp" aria-label="Прошлый месяц">‹</button><b id="jm"></b><button class="ib" id="jn" aria-label="Следующий месяц">›</button></div><button class="wal" id="jw"><i></i><span></span></button></div><div id="jbody"><div class="spin"></div></div>';
- $('#jtabs',v).onclick=function(e){var b=e.target.closest('[data-t]');if(!b)return;J.tab=+b.dataset.t;jpaint()};
- $('#jp',v).onclick=function(){var d=new Date(J.y,J.mo-1,1);J.y=d.getFullYear();J.mo=d.getMonth();J.sel=new Date(J.y,J.mo+1,0).getDate();jload()};
- $('#jn',v).onclick=function(){var d=new Date(J.y,J.mo+1,1);if(d>TODAY)return;J.y=d.getFullYear();J.mo=d.getMonth();J.sel=Math.min(new Date(J.y,J.mo+1,0).getDate(),J.y===TODAY.getFullYear()&&J.mo===TODAY.getMonth()?TODAY.getDate():31);jload()};
- $('#jw',v).onclick=walletModal;loadGold().catch(function(){});jload()}
+ v.innerHTML='<iframe class="jfr" src="s/journal-app.html?v=1" title="Журнал" allow="clipboard-write"></iframe>'}
 function jload(){var b=$('#jbody');if(b&&!J.M)b.innerHTML='<div class="spin"></div>';loadMonth(J.y,J.mo).then(function(M){J.M=M;if(cur==='journal')jpaint();if(M.werr)toast(M.werr)})}
 function jpaint(){var M=J.M;if(!M||cur!=='journal')return;var days=monthDays(M),S2=stats(days),rk=rankIdx(S2.tot);
  $('#jm').textContent=MN[J.mo]+' '+J.y;$('#jn').disabled=new Date(J.y,J.mo+1,1)>TODAY;

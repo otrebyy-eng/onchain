@@ -114,7 +114,7 @@ function stats(days){var act=days.filter(function(d){return d.has}),tot=act.redu
 /* ---------- journal view ---------- */
 var J={y:TODAY.getFullYear(),mo:TODAY.getMonth(),sel:TODAY.getDate(),tab:0,M:null,side:1,dvs:'v',dvf:'all',per:'m',hide:false,bg:ls('oc_cbg')||'w'};
 function journal(v){if(ACC.loaded&&!canJournal()){head(v,'Журнал');lockView(v,'Журнал закрыт','Журнал сделок открывается с тарифом Journal ($9) или любой подпиской. Записи из приложения появятся здесь сами.','Journal');return}
- v.innerHTML='<iframe class="jfr" src="s/journal-app.html?v=1" title="Журнал" allow="clipboard-write"></iframe>'}
+ v.innerHTML='<iframe class="jfr" src="s/journal-app.html?v=2" title="Журнал" allow="clipboard-write"></iframe>'}
 function jload(){var b=$('#jbody');if(b&&!J.M)b.innerHTML='<div class="spin"></div>';loadMonth(J.y,J.mo).then(function(M){J.M=M;if(cur==='journal')jpaint();if(M.werr)toast(M.werr)})}
 function jpaint(){var M=J.M;if(!M||cur!=='journal')return;var days=monthDays(M),S2=stats(days),rk=rankIdx(S2.tot);
  $('#jm').textContent=MN[J.mo]+' '+J.y;$('#jn').disabled=new Date(J.y,J.mo+1,1)>TODAY;

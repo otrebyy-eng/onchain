@@ -25,12 +25,13 @@ Array.from(main.children).forEach(function(e){if(e!==top&&e.id!=="web"&&e!==rank
 panes.forEach(function(p){main.appendChild(p)});
 var sbody=mk("div");ts.append(sbody,rank);rank.style.display="none";
 var lab=mk("div",null,"lb");lab.textContent=T.res;tc.prepend(lab);
+if(walletBox)lab.after(walletBox);
 var ins=mk("div",null,"sub");ins.style.cssText="margin-top:14px;line-height:1.5;min-height:18px";
 var gl=mk("div");gl.style.cssText="display:none;gap:14px;align-items:center;margin-top:12px";
 var ring=mk("div");ring.style.cssText="width:56px;height:56px;border-radius:50%;flex:none";
 var glText=mk("div");glText.style.cssText="flex:1;font-size:12px;color:#8b8b90;line-height:1.5";
 gl.append(ring,glText);$("cal").before(gl,ins);
-var line=mk("div",null,"line");line.innerHTML="<span></span><button></button>";$("cal").after(line);line.lastChild.textContent=T.add;if(walletBox)line.after(walletBox);
+var line=mk("div",null,"line");line.innerHTML="<span></span><button></button>";$("cal").after(line);line.lastChild.textContent=T.add;
 line.lastChild.onclick=function(){var c=$("cal").querySelector(".now");c&&c.click()};
 var bar=mk("nav",null,"tabs");T.tabs.forEach(function(n,i){var b=document.createElement("button");b.textContent=n;b.onclick=function(){go(i)};bar.appendChild(b)});document.body.appendChild(bar);
 var tab=0,turn=0,filter=0,base=null,baseAsked=false,sig="";

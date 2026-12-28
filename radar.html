@@ -1,0 +1,77 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><script src="lang.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ONCHAIN — радар</title><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="web.js?v=1"></script><style>*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{background:#070b14;color:#fff;font:14px Inter,system-ui,sans-serif}main{max-width:420px;margin:auto;padding:16px 14px 30px;position:relative;min-height:100dvh;display:flex;flex-direction:column}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.top a{color:#c6d3ee;text-decoration:none;background:#141d31;border-radius:20px;padding:8px 14px}.top h1{font-size:17px;font-weight:700;letter-spacing:.5px}.sub{color:#7686a8;margin-top:6px;font-size:12.5px}
+#scope{position:relative;margin:18px auto 6px;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#0f3328 0%,#081426 62%,#070b14 100%);border:1px solid #1d3550;overflow:hidden;flex:none}
+#scope .ring{position:absolute;border:1px solid #1c3a3b;border-radius:50%}
+#sweep{position:absolute;left:50%;top:50%;width:135px;height:135px;transform-origin:0 0;background:conic-gradient(from 0deg,#4fe3ad55,transparent 35deg);animation:spin 3.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blip{position:absolute;width:9px;height:9px;border-radius:50%;background:#4fe3ad;box-shadow:0 0 10px 3px #4fe3ad99;transform:translate(-50%,-50%);animation:fade 9s ease-out forwards}
+.blip.n{animation:pop .6s ease-out,fade 9s ease-out forwards}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(0)}60%{transform:translate(-50%,-50%) scale(1.6)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes fade{0%{opacity:1}75%{opacity:.55}100%{opacity:.12}}
+#center{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 12px 4px #fff8}
+#stat{text-align:center;margin-top:12px;color:#7686a8;font-size:12px}
+#stat b{color:#fff;font-weight:700}
+#feed{margin-top:16px;flex:1;overflow-y:auto}
+.ev{display:flex;align-items:center;gap:10px;background:#141d31;border-radius:14px;padding:10px 12px;margin-bottom:8px;animation:up .4s both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.ev.new{box-shadow:0 0 0 1.5px #4fe3ad,0 0 18px #4fe3ad55}
+.ev i{flex:none;width:34px;height:34px;border-radius:10px;background:#0a101e;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px}
+.ev div{flex:1;min-width:0}
+.ev b{display:block;font-size:13.5px}
+.ev small{color:#7686a8;font-size:10.5px}
+.ev code{display:block;font-size:10px;color:#56668a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev time{color:#56668a;font-size:10.5px;flex:none}
+#empty,#lock{margin-top:30px;text-align:center;color:#7686a8;padding:0 10px}
+#lock b{display:block;color:#fff;font-size:19px;margin:10px 0 6px;font-weight:700}
+#lock button{margin-top:16px;background:#fff;color:#0e1524;border:0;border-radius:14px;padding:13px 22px;font-weight:700;font-size:14px;cursor:pointer}
+#dot{width:7px;height:7px;border-radius:50%;background:#4fe3ad;display:inline-block;margin-right:6px;animation:blk 1.6s ease-in-out infinite}
+@keyframes blk{50%{opacity:.25}}
+</style></head><body><main>
+<div class="top"><h1>📡 РАДАР</h1><a href="main.html">Закрыть</a></div>
+<div class="sub" id="hint">Живые запуски кошельков из базы, в реальном времени</div>
+<div id="scope" hidden><div class="ring" style="inset:14px"></div><div class="ring" style="inset:54px"></div><div class="ring" style="inset:94px"></div><div class="ring" style="inset:134px"></div><div id="sweep"></div><div id="center"></div></div>
+<div id="stat" hidden></div>
+<div id="feed"></div>
+<div id="empty" hidden>Пока тихо. Как только отслеживаемый кошелёк запустит монету — она появится здесь первой.</div>
+<div id="lock" hidden><b>Радар открыт с Gold и Diamond</b>Видно, что запускают кошельки из базы, в ту же секунду — раньше, чем в чатах.<button id="go">Оформить подписку</button></div>
+</main>
+<script>
+const tg=window.Telegram&&Telegram.WebApp,$=i=>document.getElementById(i);
+if(tg){tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#070b14')}
+const API='https://onchain-bot.otrebyy.workers.dev';
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const seen={};let polling=null,first=true;
+function place(el){const a=Math.random()*Math.PI*2,r=40+Math.random()*95;el.style.left=(50+Math.cos(a)*r*0.44)+'%';el.style.top=(50+Math.sin(a)*r*0.44)+'%'}
+function blip(){const b=document.createElement('div');b.className='blip n';place(b);$('scope').appendChild(b);setTimeout(()=>b.remove(),9000)}
+function timeAgo(ts){const s=Math.max(0,Math.floor(Date.now()/1000-ts));if(s<60)return s+'с';const m=Math.floor(s/60);if(m<60)return m+'м';return Math.floor(m/60)+'ч'}
+function paint(feed){
+  $('stat').hidden=false;$('stat').innerHTML='<span id="dot"></span>отслеживается запусков: <b>'+feed.length+'</b>';
+  if(!feed.length){$('empty').hidden=false;$('feed').innerHTML='';return}
+  $('empty').hidden=true;
+  $('feed').innerHTML=feed.slice(0,30).map(function(x){
+    const isNew=!seen[x.sig||x.mint+x.at]&&!first;
+    return '<div class="ev'+(isNew?' new':'')+'"><i>🪙</i><div><b>$'+esc(x.sym||'?')+'</b><small>'+esc((x.name||'').slice(0,30))+'</small><code>'+esc(x.mint||'')+'</code></div><time>'+timeAgo(x.at)+'</time></div>'
+  }).join('');
+}
+async function tick(){
+  try{
+    const r=await fetch(API+'/radar',{method:'POST',body:JSON.stringify({i:tg&&tg.initData||''})});
+    const j=await r.json();
+    if(j.e==='auth'||j.e==='nogold'){clearInterval(polling);$('scope').hidden=true;$('stat').hidden=true;$('feed').innerHTML='';$('lock').hidden=false;return}
+    const feed=j.feed||[];
+    const freshKeys=feed.map(x=>x.sig||x.mint+x.at);
+    const newCount=first?0:freshKeys.filter(k=>!seen[k]).length;
+    for(let i=0;i<Math.min(newCount,4);i++)blip();
+    freshKeys.forEach(k=>seen[k]=1);
+    paint(feed);
+    first=false;
+  }catch(e){}
+}
+function start(){$('scope').hidden=false;tick();polling=setInterval(tick,12000)}
+if(!tg||!tg.initData){$('lock').hidden=false;$('lock').querySelector('b').textContent='Открой из бота в Telegram';$('lock').querySelector('button').hidden=true}
+else start();
+$('go').onclick=function(){const l='gold.html';tg&&tg.openLink?location.href=l:location.href=l};
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&polling)tick()});
+</script>
+<script src="tabs.js?v=3"></script>
+<script src="lock.js?v=2"></script>
+</body></html>
